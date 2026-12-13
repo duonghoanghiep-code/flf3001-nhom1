@@ -94,8 +94,7 @@ export const finalProject = {
     title: 'Chatbot AI hỗ trợ phát triển kỹ năng giao tiếp tiếng Anh thông qua các tình huống nhập vai tương tác',
   },
   web: { url: 'https://speakquest-willowmere.vercel.app/' },
-  // Khi có báo cáo: { file: 'files/cuoi-ky.pdf', pages: 30, sizeKB: 1500, ratio: 1.4128, title: 'Báo cáo dự án' }
-  report: null,
+  report: { file: 'files/du-an-cuoi-khoa.pdf', pages: 61, sizeKB: 3245, ratio: 1.4142, title: 'Báo cáo dự án cuối khóa' },
   evaluation: {
     criteria: [
       ['Đóng góp', 'Đóng góp vào việc hoàn thành sản phẩm của nhóm'],
