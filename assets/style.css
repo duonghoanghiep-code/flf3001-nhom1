@@ -411,4 +411,8 @@ footer.foot .wrap { display: flex; justify-content: space-between; gap: 16px; fl
 .page-head .lead.wide { max-width: none; }
 .product .p-title { margin-bottom: 0; }
 .product .actions:empty { display: none; }
-.product .actions { margin-top: 26px; }
+
+/* final report block */
+.product { margin-bottom: 28px; }
+.featured.report { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); }
+.featured.report h2 { margin-top: 18px; }

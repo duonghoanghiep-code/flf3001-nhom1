@@ -186,9 +186,6 @@ function finalView() {
         <span class="tag">Sản phẩm của nhóm</span>
         <h2 class="p-name">${esc(fp.product.name)}</h2>
         <p class="p-title">${esc(fp.product.title)}</p>
-        <div class="actions">
-          ${r ? `<button class="btn" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button><a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF</a>` : ''}
-        </div>
       </div>
       ${fp.web ? `<a class="p-link" href="${esc(fp.web.url)}" target="_blank" rel="noopener" aria-label="Mở ${esc(host)}">
         <span class="p-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -196,6 +193,26 @@ function finalView() {
         <span class="p-go">${icon.arrow}</span>
       </a>` : ''}
     </article>
+
+    ${r ? `<article class="featured report" aria-labelledby="rp-title">
+      <div>
+        <span class="tag">Báo cáo dự án</span>
+        <h2 id="rp-title">${esc(r.title)}</h2>
+        <p class="act">${esc(fp.product.name)}: ${esc(fp.product.title.charAt(0).toLowerCase() + fp.product.title.slice(1))}</p>
+        ${r.facts ? `<dl class="facts">${r.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+        <div class="actions">
+          <button class="btn" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button>
+          <a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF · ${mb(r.sizeKB)}</a>
+        </div>
+      </div>
+      ${r.fan ? `<div class="fan" aria-label="Xem nhanh một số trang">
+        ${r.fan.map((p) => `<button data-open="final-report" data-page="${p.page}" aria-label="Mở trang ${p.page}"><img src="${p.thumb}" alt="Trang ${p.page} của báo cáo dự án" ${p.page === 1 ? '' : 'loading="lazy"'}><span>Trang ${p.page}</span></button>`).join('')}
+      </div>` : ''}
+      ${r.toc ? `<div class="toc">
+        <h3>Đi thẳng tới phần cần chấm</h3>
+        <ol>${r.toc.map(([t, p]) => `<li><button data-open="final-report" data-page="${p}">${esc(t)} <em>tr. ${p}</em></button></li>`).join('')}</ol>
+      </div>` : ''}
+    </article>` : ''}
 
     <section class="evaluation" aria-labelledby="ev-title">
       <div class="sec-head">

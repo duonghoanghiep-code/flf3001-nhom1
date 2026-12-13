@@ -94,7 +94,36 @@ export const finalProject = {
     title: 'Chatbot AI hỗ trợ phát triển kỹ năng giao tiếp tiếng Anh thông qua các tình huống nhập vai tương tác',
   },
   web: { url: 'https://speakquest-willowmere.vercel.app/' },
-  report: { file: 'files/du-an-cuoi-khoa.pdf', pages: 61, sizeKB: 3245, ratio: 1.4142, title: 'Báo cáo dự án cuối khóa' },
+  report: {
+    file: 'files/du-an-cuoi-khoa.pdf', pages: 61, sizeKB: 3245, ratio: 1.4142, title: 'Báo cáo dự án cuối khóa',
+    facts: [
+      ['Cấu trúc', '3 chương, kết luận và tài liệu tham khảo'],
+      ['Minh chứng', '22 bảng, 24 hình, 8 prompt'],
+      ['Thử nghiệm', 'Kiểm thử nội bộ và trải nghiệm với 5 học sinh lớp 6'],
+      ['Báo cáo', '61 trang'],
+    ],
+    fan: [
+      { thumb: 'thumbs/du-an-p1.webp', page: 1 },
+      { thumb: 'thumbs/du-an-p35.webp', page: 35 },
+      { thumb: 'thumbs/du-an-p22.webp', page: 22 },
+      { thumb: 'thumbs/du-an-p30.webp', page: 30 },
+    ],
+    // Số trang theo trình đọc PDF
+    toc: [
+      ['Mở đầu', 8],
+      ['Cơ sở lý luận', 10],
+      ['Cơ sở thực tiễn', 17],
+      ['Giới thiệu chatbot', 20],
+      ['Thiết lập prompt', 22],
+      ['Ngữ liệu đầu vào', 29],
+      ['Giao diện', 34],
+      ['Minh họa câu trả lời', 44],
+      ['Kiểm thử và điều chỉnh', 50],
+      ['SWOT', 54],
+      ['Kết luận', 57],
+      ['Tài liệu tham khảo', 58],
+    ],
+  },
   evaluation: {
     criteria: [
       ['Đóng góp', 'Đóng góp vào việc hoàn thành sản phẩm của nhóm'],
