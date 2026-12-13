@@ -3,7 +3,7 @@ export const course = {
   title: 'Ứng dụng công nghệ trí tuệ nhân tạo trong dạy-học ngoại ngữ',
   classCode: 'FLF3001 2',
   group: 'Nhóm 1',
-  lecturer: 'CV.ThS. Nguyễn Thị Lan Hường',
+  lecturer: 'ThS. Nguyễn Thị Lan Hường',
   members: [
     { name: 'Dương Hoàng Hiệp', id: '24040054', role: 'Trưởng nhóm' },
     { name: 'Vũ Đức Linh', id: '24040087', role: 'Thành viên' },
@@ -84,18 +84,11 @@ export const midterm = [
   },
 ];
 
-// Các module trước giữa kỳ (lưu trữ)
-export const earlier = [
-  { id: 'module-1', no: 1, title: 'Tổng quan về AI trong giáo dục ngoại ngữ', kind: 'Báo cáo', file: 'files/module-1.pdf', thumb: 'thumbs/module-1.webp', pages: 12, sizeKB: 1117, ratio: 1.4128 },
-  { id: 'module-1-slides', no: 1, title: 'Khía cạnh 1: Tư duy lấy con người làm trung tâm', kind: 'Slide', file: 'files/module-1-slides.pdf', thumb: 'thumbs/module-1-slides.webp', pages: 19, sizeKB: 5115, ratio: 0.5625 },
-  { id: 'module-2', no: 2, title: 'Giáo dục ngoại ngữ lấy con người làm trung tâm trong thời kỳ AI', kind: 'Báo cáo', file: 'files/module-2.pdf', thumb: 'thumbs/module-2.webp', pages: 7, sizeKB: 1385, ratio: 1.4128 },
-  { id: 'module-3', no: 3, title: 'Các vấn đề về đạo đức và trách nhiệm sử dụng AI trong giáo dục ngoại ngữ', kind: 'Báo cáo', file: 'files/module-3.pdf', thumb: 'thumbs/module-3.webp', pages: 23, sizeKB: 1257, ratio: 1.4128 },
-  { id: 'module-3-slides', no: 3, title: 'Đèn giao thông đạo đức, pháp lý cho công cụ và hoạt động AI', kind: 'Slide', file: 'files/module-3-slides.pdf', thumb: 'thumbs/module-3-slides.webp', pages: 25, sizeKB: 2124, ratio: 0.5625 },
-  { id: 'module-4', no: 4, title: 'Kỹ thuật tạo prompt hiệu quả', kind: 'Báo cáo', file: 'files/module-4.pdf', thumb: 'thumbs/module-4.webp', pages: 21, sizeKB: 695, ratio: 1.4128 },
-];
-
 // Dự án cuối khóa: điền đường dẫn khi có
 export const finalProject = {
+  option: 'Lựa chọn 1',
+  brief: 'Thiết kế một chatbot phục vụ dạy học cho học viên hoặc hỗ trợ giáo viên.',
+  totalModules: 12,
   report: null, // ví dụ: { file: 'files/cuoi-ky.pdf', pages: 30, sizeKB: 1500, ratio: 1.4128, title: '...' }
   web: null,    // ví dụ: { url: 'https://...', title: '...' }
 };

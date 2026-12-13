@@ -1,4 +1,4 @@
-import { course, featured, midterm, earlier, finalProject } from './data.js';
+import { course, featured, midterm, finalProject } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,7 +8,6 @@ const mb = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB
 const allDocs = new Map();
 allDocs.set(featured.id, { ...featured, kicker: 'Module 9 · Sản phẩm chấm điểm' });
 midterm.forEach((m) => allDocs.set(m.id, { ...m, kicker: `Module ${m.no} · ${m.skill}` }));
-earlier.forEach((m) => allDocs.set(m.id, { ...m, kicker: `Module ${m.no} · ${m.kind}` }));
 const fileName = (d) => `Nhom1_FLF3001-2_${d.id.replace(/-/g, '_')}.pdf`;
 
 const icon = {
@@ -22,23 +21,22 @@ const icon = {
 /* ------------------------------------------------------------ views */
 
 function homeView() {
-  const titles = {
-    1: 'Tổng quan về AI trong giáo dục ngoại ngữ',
-    2: 'Giáo dục ngoại ngữ lấy con người làm trung tâm',
-    3: 'Đạo đức và trách nhiệm khi dùng AI',
-    4: 'Kỹ thuật tạo prompt hiệu quả',
-  };
+  const titles = {};
   midterm.forEach((m) => (titles[m.no] = m.skill));
-  titles[9] = 'Kỹ năng nói · sản phẩm chấm điểm';
-  const x = (i) => 3 + (i - 1) * (81 / 8);
-  const nodes = Array.from({ length: 9 }, (_, k) => {
+  titles[9] = 'Nói · sản phẩm chấm điểm';
+  const total = finalProject.totalModules || 12;
+  const x = (i) => 3 + (i - 1) * (83 / (total - 1));
+  const nodes = Array.from({ length: total }, (_, k) => {
     const i = k + 1;
-    const cls = i === 9 ? 'star' : i >= 5 ? 'mid' : '';
-    const href = i === 9 ? '#/giua-ky' : i >= 5 ? `#/giua-ky/module-${i}` : '#/giua-ky?mo=truoc';
-    return `<a class="node ${cls}" href="${href}" style="left:${x(i)}%;animation-delay:${0.25 + k * 0.09}s">
+    const delay = `animation-delay:${0.25 + k * 0.07}s`;
+    if (!titles[i]) return `<span class="node" style="left:${x(i)}%;${delay}"><span class="dot"></span><span class="lbl">M${i}</span></span>`;
+    const cls = i === 9 ? 'star' : 'mid';
+    const href = i === 9 ? '#/giua-ky' : `#/giua-ky/module-${i}`;
+    return `<a class="node ${cls}" href="${href}" style="left:${x(i)}%;${delay}">
       <span class="tip">Module ${i}: ${esc(titles[i])}</span><span class="dot"></span><span class="lbl">M${i}</span></a>`;
   }).join('');
   const fx = 96;
+  const px = (pct) => pct * 10;
   return `
   <section class="home view"><div class="wrap">
     <p class="eyebrow rise">Học phần</p>
@@ -50,17 +48,16 @@ function homeView() {
     </div>
 
     <div class="journey" aria-label="Tiến trình học phần">
-      <div class="journey-head rise" style="animation-delay:.2s"><p>Hành trình 9 module của nhóm</p><p>Rê chuột vào từng điểm để xem tên module</p></div>
       <div class="track">
         <svg viewBox="0 0 1000 112" preserveAspectRatio="none" aria-hidden="true">
-          <path class="track-line" d="M30 47 H840"/>
-          <path class="track-line amber" d="M435 47 H840"/>
-          <path class="track-line dash" d="M840 47 H970" stroke="#A9701A"/>
+          <path class="track-line" d="M${px(x(1))} 47 H${px(x(total))}"/>
+          <path class="track-line amber" d="M${px(x(5))} 47 H${px(x(9))}"/>
+          <path class="track-line dash" d="M${px(x(total))} 47 H${px(fx)}" stroke="#A9701A"/>
         </svg>
         <div class="bracket" style="left:${x(5) - 3}%;width:${x(9) - x(5) + 6}%"><span>Giữa kỳ</span></div>
         <div class="bracket final" style="left:${fx - 4.5}%;width:7%"><span>Cuối khóa</span></div>
         ${nodes}
-        <a class="node final" href="#/cuoi-ky" style="left:${fx}%;animation-delay:1.2s"><span class="tip">Dự án cuối khóa: báo cáo và web sản phẩm</span><span class="dot"></span><span class="lbl">Dự án</span></a>
+        <a class="node final" href="#/cuoi-ky" style="left:${fx}%;animation-delay:1.2s"><span class="tip">Dự án cuối khóa: ${esc(finalProject.brief)}</span><span class="dot"></span><span class="lbl">Dự án</span></a>
       </div>
     </div>
 
@@ -69,7 +66,7 @@ function homeView() {
         <div>
           <div class="k">Bài tập Giữa kỳ</div>
           <h2>Module 5 đến Module 9</h2>
-          <p>Năm bài nộp theo tiến độ. Module 9 (kỹ năng nói) là sản phẩm nhóm chọn để chấm điểm, gồm báo cáo PDF và video.</p>
+          <p>Nhóm chọn Module 9 (kỹ năng nói) làm sản phẩm chấm điểm.</p>
         </div>
         <span class="go"><i>${icon.arrow}</i>Xem bài làm</span>
         <div class="stack" aria-hidden="true">
@@ -79,8 +76,8 @@ function homeView() {
       <a class="door rise" href="#/cuoi-ky" style="animation-delay:.45s">
         <div>
           <div class="k">Dự án Cuối khóa</div>
-          <h2>Báo cáo và web sản phẩm</h2>
-          <p>Báo cáo dự án dạng PDF, dẫn tới web sản phẩm của nhóm.</p>
+          <h2>${esc(finalProject.option)}</h2>
+          <p>${esc(finalProject.brief)}</p>
           ${finalProject.report || finalProject.web ? '' : '<span class="soon">Đang hoàn thiện</span>'}
         </div>
         <span class="go"><i>${icon.arrow}</i>Xem dự án</span>
@@ -89,7 +86,7 @@ function homeView() {
 
     <div class="team rise" style="animation-delay:.55s">
       <h3>Thành viên</h3>
-      <ul>${course.members.map((m) => `<li>${esc(m.name)}<small>${esc(m.id)} · ${esc(m.role)}</small></li>`).join('')}</ul>
+      <ul>${course.members.map((m, k) => `<li class="${k === 0 ? 'lead-m' : ''}">${esc(m.name)}<small>${esc(m.id)} · ${esc(m.role)}</small></li>`).join('')}</ul>
     </div>
   </div></section>`;
 }
@@ -97,7 +94,7 @@ function homeView() {
 function midtermView(query) {
   const f = featured;
   const strip = [...midterm, f].sort((a, b) => a.no - b.no)
-    .map((m) => `<a href="${m.no === 9 ? '#feat' : `#/giua-ky/${m.id}`}" class="${m.no === 9 ? 'on' : ''}" ${m.no === 9 ? 'data-scroll="feat"' : `data-open="${m.id}"`}><b>${m.no}</b>${m.no === 9 ? 'Kỹ năng nói (chấm điểm)' : esc(m.skill)}</a>`).join('');
+    .map((m) => `<a href="${m.no === 9 ? '#feat' : `#/giua-ky/${m.id}`}" class="${m.no === 9 ? 'on' : ''}" ${m.no === 9 ? 'data-scroll="feat"' : `data-open="${m.id}"`}><b>${m.no}</b>${m.no === 9 ? 'Nói (Sản phẩm chấm điểm)' : esc(m.skill)}</a>`).join('');
 
   const video = f.video && f.video.embed
     ? `<div class="video"><iframe src="${esc(f.video.embed)}" title="Video sản phẩm Module 9" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
@@ -109,7 +106,7 @@ function midtermView(query) {
     <header class="page-head">
       <a class="crumb" href="#/">${icon.back} Trang chính</a>
       <h1>Bài tập Giữa kỳ</h1>
-      <p class="lead">Năm bài nộp từ Module 5 đến Module 9. Nhóm chọn <strong style="font-weight:400">Module 9</strong> làm sản phẩm để chấm điểm; Module 5 đến 8 được đính kèm để kiểm đếm số lượng bài.</p>
+      <p class="lead">Nhóm chọn <strong style="font-weight:400">Module 9</strong> làm sản phẩm chấm điểm.</p>
       <nav class="count-strip" aria-label="Các module giữa kỳ">${strip}</nav>
     </header>
 
@@ -141,7 +138,6 @@ function midtermView(query) {
 
     <div class="sec-head">
       <h2>Module 5 đến Module 8</h2>
-      <p>Bài nộp theo tiến độ, đính kèm để kiểm đếm. Bấm vào một bài để xem ngay trên trang.</p>
     </div>
     <div class="cards">
       ${midterm.map((m) => `
@@ -157,18 +153,6 @@ function midtermView(query) {
       </button>`).join('')}
     </div>
 
-    <details class="archive" id="truoc" ${query.get('mo') === 'truoc' ? 'open' : ''}>
-      <summary>
-        <div><h2>Các module trước giữa kỳ</h2><p>Module 1 đến Module 4, lưu lại để tham khảo</p></div>
-        <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-      </summary>
-      <ul class="rows">
-        ${earlier.map((m) => `<li><button class="row" data-open="${m.id}" data-page="1">
-          <span class="rn">M${m.no}</span><img src="${m.thumb}" alt="" loading="lazy">
-          <span class="rt">${esc(m.title)}<small>${esc(m.kind)}</small></span><span class="rp">${m.pages} trang</span>
-        </button></li>`).join('')}
-      </ul>
-    </details>
   </div></section>`;
 }
 
@@ -180,7 +164,7 @@ function finalView() {
     <header class="page-head">
       <a class="crumb" href="#/">${icon.back} Trang chính</a>
       <h1>Dự án Cuối khóa</h1>
-      <p class="lead">Báo cáo dự án dạng PDF và web sản phẩm của nhóm.${r || w ? '' : ' Nội dung sẽ được cập nhật khi dự án hoàn tất.'}</p>
+      <p class="lead">${esc(finalProject.option)}: ${esc(finalProject.brief)}</p>
     </header>
     <div class="slots">
       <div class="slot ${r ? 'ready' : ''}">
@@ -225,7 +209,6 @@ function route() {
       document.body.dataset.view = viewKey;
       $$('.bar-nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === viewKey));
       if (currentView !== null) { window.scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true }); }
-      if (query.get('mo') === 'truoc') setTimeout(() => $('#truoc')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
       document.title = (viewKey === 'giua-ky' ? 'Bài tập Giữa kỳ · ' : viewKey === 'cuoi-ky' ? 'Dự án Cuối khóa · ' : '') + 'FLF3001 2 · Nhóm 1';
     };
     if (document.startViewTransition && currentView !== null && !doc) document.startViewTransition(swap); else swap();
