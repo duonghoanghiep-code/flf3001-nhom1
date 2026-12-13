@@ -23,7 +23,7 @@ const icon = {
 function homeView() {
   const titles = {};
   midterm.forEach((m) => (titles[m.no] = m.skill));
-  titles[9] = 'Nói · sản phẩm chấm điểm';
+  titles[9] = 'Nói (Sản phẩm chấm điểm)';
   const total = finalProject.totalModules || 12;
   const x = (i) => 3 + (i - 1) * (83 / (total - 1));
   const nodes = Array.from({ length: total }, (_, k) => {
@@ -32,7 +32,7 @@ function homeView() {
     if (!titles[i]) return `<span class="node" style="left:${x(i)}%;${delay}"><span class="dot"></span><span class="lbl">M${i}</span></span>`;
     const cls = i === 9 ? 'star' : 'mid';
     const href = i === 9 ? '#/giua-ky' : `#/giua-ky/module-${i}`;
-    return `<a class="node ${cls}" href="${href}" style="left:${x(i)}%;${delay}">
+    return `<a class="node ${cls}${x(i) > 70 ? ' r' : ''}" href="${href}" style="left:${x(i)}%;${delay}">
       <span class="tip">Module ${i}: ${esc(titles[i])}</span><span class="dot"></span><span class="lbl">M${i}</span></a>`;
   }).join('');
   const fx = 96;
@@ -57,7 +57,7 @@ function homeView() {
         <div class="bracket" style="left:${x(5) - 3}%;width:${x(9) - x(5) + 6}%"><span>Giữa kỳ</span></div>
         <div class="bracket final" style="left:${fx - 4.5}%;width:7%"><span>Cuối khóa</span></div>
         ${nodes}
-        <a class="node final" href="#/cuoi-ky" style="left:${fx}%;animation-delay:1.2s"><span class="tip">Dự án cuối khóa: ${esc(finalProject.brief)}</span><span class="dot"></span><span class="lbl">Dự án</span></a>
+        <a class="node final r" href="#/cuoi-ky" style="left:${fx}%;animation-delay:1.2s"><span class="tip">Dự án cuối khóa: ${esc(finalProject.product.name)}</span><span class="dot"></span><span class="lbl">Dự án</span></a>
       </div>
     </div>
 
@@ -76,9 +76,8 @@ function homeView() {
       <a class="door rise" href="#/cuoi-ky" style="animation-delay:.45s">
         <div>
           <div class="k">Dự án Cuối khóa</div>
-          <h2>${esc(finalProject.option)}</h2>
-          <p>${esc(finalProject.brief)}</p>
-          ${finalProject.report || finalProject.web ? '' : '<span class="soon">Đang hoàn thiện</span>'}
+          <h2>${esc(finalProject.product.name)}</h2>
+          <p>${esc(finalProject.option)}: ${esc(finalProject.brief)}</p>
         </div>
         <span class="go"><i>${icon.arrow}</i>Xem dự án</span>
       </a>
@@ -157,25 +156,65 @@ function midtermView(query) {
 }
 
 function finalView() {
-  const r = finalProject.report;
-  const w = finalProject.web;
+  const fp = finalProject;
+  const r = fp.report;
+  const ev = fp.evaluation;
+  const host = fp.web ? new URL(fp.web.url).host : '';
+  const total = ev.criteria.length * ev.max;
+  const rows = ev.rows.map((m, k) => {
+    const sum = m.scores.reduce((a, b) => a + b, 0);
+    const pct = Math.round((sum / total) * 100);
+    return `<tr>
+      <th scope="row"><span class="ev-name">${esc(m.name)}</span><small>${esc(m.id)} · ${esc(m.duty)}</small></th>
+      ${m.scores.map((v) => `<td class="sc"><span class="pip" style="--v:${v / ev.max}"></span>${v}/${ev.max}</td>`).join('')}
+      <td class="tot"><b>${sum}</b>/${total}<span class="evbar"><i style="width:${pct}%;animation-delay:${0.3 + k * 0.08}s"></i></span></td>
+      <td class="ok">Đã ký</td>
+    </tr>`;
+  }).join('');
+  const allSum = ev.rows.reduce((a, m) => a + m.scores.reduce((x, y) => x + y, 0), 0);
+  const avg = Math.round((allSum / (ev.rows.length * total)) * 100);
   return `
   <section class="view"><div class="wrap">
     <header class="page-head">
       <a class="crumb" href="#/">${icon.back} Trang chính</a>
       <h1>Dự án Cuối khóa</h1>
-      <p class="lead">${esc(finalProject.option)}: ${esc(finalProject.brief)}</p>
+      <p class="lead">${esc(fp.option)}: ${esc(fp.brief)}</p>
     </header>
-    <div class="slots">
-      <div class="slot ${r ? 'ready' : ''}">
-        <div><div class="k">Báo cáo dự án</div><h2>${r ? esc(r.title || 'Báo cáo PDF') : 'Báo cáo PDF'}</h2></div>
-        ${r ? `<div class="actions"><button class="btn" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button><a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF</a></div>` : '<p>Chưa đăng tải.</p>'}
+
+    <article class="product">
+      <div>
+        <span class="tag">Sản phẩm của nhóm</span>
+        <h2 class="p-name">${esc(fp.product.name)}</h2>
+        <p class="p-title">${esc(fp.product.title)}</p>
+        <div class="actions">
+          ${fp.web ? `<a class="btn" href="${esc(fp.web.url)}" target="_blank" rel="noopener">Mở web sản phẩm ${icon.arrow}</a>` : ''}
+          ${r ? `<button class="btn ghost" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button><a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF</a>` : ''}
+        </div>
       </div>
-      <div class="slot ${w ? 'ready' : ''}">
-        <div><div class="k">Web sản phẩm</div><h2>${w ? esc(w.title || 'Web sản phẩm') : 'Web sản phẩm'}</h2></div>
-        ${w ? `<div class="actions"><a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Mở web sản phẩm ${icon.arrow}</a></div>` : '<p>Chưa đăng tải.</p>'}
+      ${fp.web ? `<a class="p-link" href="${esc(fp.web.url)}" target="_blank" rel="noopener" aria-label="Mở ${esc(host)}">
+        <span class="p-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="p-url">${esc(host)}</span>
+        <span class="p-go">${icon.arrow}</span>
+      </a>` : ''}
+    </article>
+
+    <section class="evaluation" aria-labelledby="ev-title">
+      <div class="sec-head">
+        <h2 id="ev-title">Đánh giá thành viên nhóm</h2>
+        <div class="ev-sum"><b>${avg}%</b><span>mức đóng góp<br>của cả ${ev.rows.length} thành viên</span></div>
       </div>
-    </div>
+      <div class="ev-scroll">
+        <table class="ev">
+          <thead><tr>
+            <th scope="col">Thành viên</th>
+            ${ev.criteria.map(([k, d]) => `<th scope="col" title="${esc(d)}">${esc(k)}<small>${esc(d)}</small></th>`).join('')}
+            <th scope="col">Tổng</th><th scope="col">Xác nhận</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="ev-note">Theo Phiếu đánh giá thành viên Nhóm 1. Mỗi tiêu chí tối đa ${ev.max} điểm; các thành viên xác nhận trực tuyến.</p>
+    </section>
   </div></section>`;
 }
 
@@ -183,7 +222,7 @@ function footer() {
   return `<footer class="foot"><div class="wrap"><span>${esc(course.title)} · Lớp ${esc(course.classCode)}</span><span>${esc(course.group)}</span></div></footer>`;
 }
 
-if (finalProject.report) allDocs.set('final-report', { id: 'final-report', ...finalProject.report, kicker: 'Dự án cuối khóa', title: finalProject.report.title || 'Báo cáo dự án' });
+if (finalProject.report) allDocs.set('final-report', { id: 'final-report', ...finalProject.report, kicker: `Dự án cuối khóa · ${finalProject.product.name}`, title: finalProject.report.title || 'Báo cáo dự án' });
 
 /* ------------------------------------------------------------ router */
 

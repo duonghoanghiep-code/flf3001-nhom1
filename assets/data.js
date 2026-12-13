@@ -53,7 +53,7 @@ export const featured = {
   ],
   // Dán link nhúng video vào đây (YouTube: https://www.youtube.com/embed/ID,
   // Canva: Chia sẻ → Nhúng → lấy đường dẫn có đuôi ?embed). Để null nếu chưa có.
-  video: { embed: null, link: null },
+  video: { embed: 'https://www.youtube-nocookie.com/embed/vxf6NmCmz_Y?rel=0', link: 'https://www.youtube.com/watch?v=vxf6NmCmz_Y' },
 };
 
 // Các bài nộp để kiểm đếm số lượng
@@ -84,11 +84,33 @@ export const midterm = [
   },
 ];
 
-// Dự án cuối khóa: điền đường dẫn khi có
+// Dự án cuối khóa
 export const finalProject = {
   option: 'Lựa chọn 1',
   brief: 'Thiết kế một chatbot phục vụ dạy học cho học viên hoặc hỗ trợ giáo viên.',
   totalModules: 12,
-  report: null, // ví dụ: { file: 'files/cuoi-ky.pdf', pages: 30, sizeKB: 1500, ratio: 1.4128, title: '...' }
-  web: null,    // ví dụ: { url: 'https://...', title: '...' }
+  product: {
+    name: 'SpeakBud',
+    title: 'Chatbot AI hỗ trợ phát triển kỹ năng giao tiếp tiếng Anh thông qua các tình huống nhập vai tương tác',
+  },
+  web: { url: 'https://speakquest-willowmere.vercel.app/' },
+  // Khi có báo cáo: { file: 'files/cuoi-ky.pdf', pages: 30, sizeKB: 1500, ratio: 1.4128, title: 'Báo cáo dự án' }
+  report: null,
+  evaluation: {
+    criteria: [
+      ['Đóng góp', 'Đóng góp vào việc hoàn thành sản phẩm của nhóm'],
+      ['Hợp tác', 'Hợp tác hiệu quả với các thành viên khác'],
+      ['Chất lượng', 'Hoàn thành hiệu quả nhiệm vụ được giao'],
+      ['Hỗ trợ', 'Hỗ trợ các thành viên khác trong nhóm'],
+      ['Thái độ', 'Thái độ làm việc phù hợp và tích cực'],
+    ],
+    max: 20,
+    rows: [
+      { name: 'Dương Hoàng Hiệp', id: '24040054', duty: 'Trưởng nhóm: phân công, điều phối và tổng hợp công việc', scores: [20, 20, 20, 20, 20] },
+      { name: 'Vũ Đức Linh', id: '24040087', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Doãn Minh Tuấn', id: '24040147', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Nguyễn Phương Anh', id: '24040010', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Vũ Hương Giang', id: '24040048', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+    ],
+  },
 };
