@@ -197,8 +197,7 @@ function finalView() {
     ${r ? `<article class="featured report" aria-labelledby="rp-title">
       <div>
         <span class="tag">Báo cáo dự án</span>
-        <h2 id="rp-title">${esc(r.title)}</h2>
-        <p class="act">${esc(fp.product.name)}: ${esc(fp.product.title.charAt(0).toLowerCase() + fp.product.title.slice(1))}</p>
+        <h2 id="rp-title">${esc(fp.product.name)}: ${esc(fp.product.title)}</h2>
         ${r.facts ? `<dl class="facts">${r.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
         <div class="actions">
           <button class="btn" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button>
