@@ -107,10 +107,10 @@ export const finalProject = {
     max: 20,
     rows: [
       { name: 'Dương Hoàng Hiệp', id: '24040054', duty: 'Trưởng nhóm: phân công, điều phối và tổng hợp công việc', scores: [20, 20, 20, 20, 20] },
-      { name: 'Vũ Đức Linh', id: '24040087', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
-      { name: 'Doãn Minh Tuấn', id: '24040147', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
-      { name: 'Nguyễn Phương Anh', id: '24040010', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
-      { name: 'Vũ Hương Giang', id: '24040048', duty: 'Thành viên: hoàn thành tốt nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Vũ Đức Linh', id: '24040087', duty: 'Thành viên: hoàn thành xuất sắc nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Doãn Minh Tuấn', id: '24040147', duty: 'Thành viên: hoàn thành xuất sắc nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Nguyễn Phương Anh', id: '24040010', duty: 'Thành viên: hoàn thành xuất sắc nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
+      { name: 'Vũ Hương Giang', id: '24040048', duty: 'Thành viên: hoàn thành xuất sắc nhiệm vụ được giao', scores: [20, 20, 20, 20, 20] },
     ],
   },
 };

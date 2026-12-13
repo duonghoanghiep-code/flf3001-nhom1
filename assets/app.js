@@ -66,7 +66,7 @@ function homeView() {
         <div>
           <div class="k">Bài tập Giữa kỳ</div>
           <h2>Module 5 đến Module 9</h2>
-          <p>Nhóm chọn Module 9 (kỹ năng nói) làm sản phẩm chấm điểm.</p>
+          <p>Nhóm chọn Module 9 (Nói) làm sản phẩm chấm điểm.</p>
         </div>
         <span class="go"><i>${icon.arrow}</i>Xem bài làm</span>
         <div class="stack" aria-hidden="true">
@@ -178,7 +178,7 @@ function finalView() {
     <header class="page-head">
       <a class="crumb" href="#/">${icon.back} Trang chính</a>
       <h1>Dự án Cuối khóa</h1>
-      <p class="lead">${esc(fp.option)}: ${esc(fp.brief)}</p>
+      <p class="lead wide">${esc(fp.option)}: ${esc(fp.brief)}</p>
     </header>
 
     <article class="product">
@@ -187,8 +187,7 @@ function finalView() {
         <h2 class="p-name">${esc(fp.product.name)}</h2>
         <p class="p-title">${esc(fp.product.title)}</p>
         <div class="actions">
-          ${fp.web ? `<a class="btn" href="${esc(fp.web.url)}" target="_blank" rel="noopener">Mở web sản phẩm ${icon.arrow}</a>` : ''}
-          ${r ? `<button class="btn ghost" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button><a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF</a>` : ''}
+          ${r ? `<button class="btn" data-open="final-report" data-page="1">${icon.read} Đọc báo cáo</button><a class="btn ghost" href="${r.file}" download>${icon.down} Tải PDF</a>` : ''}
         </div>
       </div>
       ${fp.web ? `<a class="p-link" href="${esc(fp.web.url)}" target="_blank" rel="noopener" aria-label="Mở ${esc(host)}">
@@ -213,7 +212,7 @@ function finalView() {
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="ev-note">Theo Phiếu đánh giá thành viên Nhóm 1. Mỗi tiêu chí tối đa ${ev.max} điểm; các thành viên xác nhận trực tuyến.</p>
+      <p class="ev-note">Các thành viên xác nhận trực tuyến.</p>
     </section>
   </div></section>`;
 }
