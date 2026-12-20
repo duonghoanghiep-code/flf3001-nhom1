@@ -93,7 +93,7 @@ export const finalProject = {
     name: 'SpeakBud',
     title: 'Chatbot AI hỗ trợ phát triển kỹ năng giao tiếp tiếng Anh thông qua các tình huống nhập vai tương tác',
   },
-  web: { url: 'https://speakquest-willowmere.vercel.app/' },
+  web: { url: 'https://speakbud.vercel.app/' },
   report: {
     file: 'files/du-an-cuoi-khoa.pdf', pages: 61, sizeKB: 3245, ratio: 1.4142, title: 'Báo cáo dự án cuối khóa',
     facts: [
